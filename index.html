@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCA Project - Live Weather Measurement System</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #FF9933, white, #138808);
+    text-align: center;
+}
+
+header {
+    background-color: #000080;
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.container {
+    margin-top: 30px;
+}
+
+select, button {
+    padding: 10px;
+    font-size: 16px;
+    margin: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    background-color: #000080;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0033cc;
+}
+
+.card {
+    background: white;
+    width: 350px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.3);
+}
+
+.card h2 {
+    margin-bottom: 10px;
+}
+
+.temp {
+    font-size: 40px;
+    color: #FF5733;
+    font-weight: bold;
+}
+
+.data {
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+footer {
+    margin-top: 40px;
+    background-color: #00000f;
+    color: white;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🇮🇳 Live Weather Measurement System</h1>
+    <p>BCA Project</p>
+</header>
+
+<div class="container">
+    <select id="city">
+        <option value="Delhi,IN">Delhi</option>
+        <option value="Mumbai,IN">Mumbai</option>
+        <option value="Kolkata,IN">Kolkata</option>
+        <option value="Chennai,IN">Chennai</option>
+        <option value="Bangalore,IN">Bangalore</option>
+        <option value="Hyderabad,IN">Hyderabad</option>
+        <option value="Latur,IN">Latur</option>
+    </select>
+    <button onclick="getWeather()">Get Weather</button>
+</div>
+
+<div class="card">
+    <h2 id="cityName">City Name</h2>
+    <div class="temp" id="temperature">-- °C</div>
+    <div class="data" id="condition">Condition: --</div>
+    <div class="data" id="humidity">Humidity: -- %</div>
+    <div class="data" id="wind">Wind Speed: -- m/s</div>
+    <div class="data" id="pressure">Pressure: -- hPa</div>
+</div>
+
+<footer>
+    © 2026 BCA Project | Live Weather System for India
+</footer>
+
+<script>
+async function getWeather() {
+    const city = document.getElementById("city").value;
+    const apiKey = 'da46aea329b7fce5b39a7938b6159d30';
+
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        document.getElementById("cityName").innerText = data.name + ", India";
+        document.getElementById("temperature").innerText = data.main.temp + " °C";
+        document.getElementById("condition").innerText = "Condition: " + data.weather[0].main;
+        document.getElementById("humidity").innerText = "Humidity: " + data.main.humidity + " %";
+        document.getElementById("wind").innerText = "Wind Speed: " + data.wind.speed + " m/s";
+        document.getElementById("pressure").innerText = "Pressure: " + data.main.pressure + " hPa";
+    } catch (error) {
+        alert("Error fetching weather data. Please check the API key and try again.");
+        console.error(error);
+    }
+}
+</script>
+
+</body>
+</html>
